@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- LOGS DIRECTORY -->
+
+    <property
+        name="LOG_PATH"
+        value="logs"
+    />
+
+    <!-- CONSOLE PATTERN -->
+
+    <property
+        name="CONSOLE_PATTERN"
+        value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    />
+
+    <!-- ================================================= -->
+    <!-- CONSOLE APPENDER -->
+    <!-- ================================================= -->
+
+    <appender
+        name="CONSOLE"
+        class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- ================================================= -->
+    <!-- APP LOG -->
+    <!-- ================================================= -->
+
+    <appender
+        name="APP_FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/app.log</file>
+
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                ${LOG_PATH}/app.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <maxFileSize>10MB</maxFileSize>
+
+            <maxHistory>30</maxHistory>
+
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- ================================================= -->
+    <!-- ERROR LOG -->
+    <!-- ================================================= -->
+
+    <appender
+        name="ERROR_FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/error.log</file>
+
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                ${LOG_PATH}/error.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <maxFileSize>10MB</maxFileSize>
+
+            <maxHistory>30</maxHistory>
+
+        </rollingPolicy>
+
+        <filter
+            class="ch.qos.logback.classic.filter.ThresholdFilter">
+
+            <level>ERROR</level>
+
+        </filter>
+
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- ================================================= -->
+    <!-- REDIS LOG -->
+    <!-- ================================================= -->
+
+    <appender
+        name="REDIS_FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/redis.log</file>
+
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                ${LOG_PATH}/redis.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <maxFileSize>10MB</maxFileSize>
+
+            <maxHistory>30</maxHistory>
+
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- ================================================= -->
+    <!-- TCP LOG -->
+    <!-- ================================================= -->
+
+    <appender
+        name="TCP_FILE"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <file>${LOG_PATH}/tcp.log</file>
+
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>
+                ${LOG_PATH}/tcp.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <maxFileSize>10MB</maxFileSize>
+
+            <maxHistory>30</maxHistory>
+
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- ================================================= -->
+    <!-- PACKAGE LOGGERS -->
+    <!-- ================================================= -->
+
+    <logger
+        name="recharge_client.messaging"
+        level="INFO"
+        additivity="false">
+
+        <appender-ref ref="RABBIT_FILE"/>
+        <appender-ref ref="CONSOLE"/>
+
+    </logger>
+
+    <logger
+        name="recharge_client.tcp"
+        level="INFO"
+        additivity="false">
+
+        <appender-ref ref="TCP_FILE"/>
+        <appender-ref ref="CONSOLE"/>
+
+    </logger>
+
+    <!-- ================================================= -->
+    <!-- ROOT LOGGER -->
+    <!-- ================================================= -->
+
+    <root level="INFO">
+
+        <appender-ref ref="CONSOLE"/>
+
+        <appender-ref ref="APP_FILE"/>
+
+        <appender-ref ref="ERROR_FILE"/>
+
+    </root>
+
+</configuration>

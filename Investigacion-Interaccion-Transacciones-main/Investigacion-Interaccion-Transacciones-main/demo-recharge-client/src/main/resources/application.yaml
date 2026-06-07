@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: demo-recharge-client
+
+  datasource:
+    url: jdbc:postgresql://recharge-client-postgres:5432/recharge_client_db
+    username: postgres
+    password: postgres
+
+  jpa: 
+    hibernate: 
+      ddl-auto: update
+
+    show-sql: false
+
+  data:
+    redis:
+      host: redis-recharge
+      port: 6379
+
+  task:
+    execution:
+      pool:
+        core-size: 10
+        max-size: 10
+        queue-capacity: 150
+       
+server: 
+  port: 8080
+
+management:
+  endpoints:
+    web: 
+      exposure: 
+        include: health,info,metrics,prometheus
+        
+  endpoint:
+    health:
+      show-details: always
+
+  metrics: 
+    tags:
+      application: demo-recharge-client
+        

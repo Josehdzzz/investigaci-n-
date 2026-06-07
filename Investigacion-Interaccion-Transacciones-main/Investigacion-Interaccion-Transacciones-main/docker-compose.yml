@@ -1,0 +1,58 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: recharge-client-postgres
+
+    environment:
+      POSTGRES_DB: recharge_client_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: redis-recharge
+
+    ports:
+      - "6379:6379"
+
+  bank-simulator:
+    build:
+      context: ./bank-simulator-python
+
+    container_name: bank-simulator
+
+    ports:
+      - "9090:9090"
+
+    depends_on:
+      - redis
+
+    volumes:
+      - ./logs/bank-simulator:/logs
+
+  recharge-client:
+    build:
+      context: ./demo-recharge-client
+
+    container_name: demo-recharge-client
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      - redis
+      - postgres
+      - bank-simulator
+
+    volumes:
+      - ./logs/recharge-client:/app/logs
+
+volumes:
+  postgres_data:
